@@ -6,6 +6,7 @@ import java.time.LocalDateTime;
 import org.springframework.stereotype.Service;
 
 import hei.school.domain.Exercise;
+import hei.school.domain.Grade;
 import hei.school.domain.Submission;
 import hei.school.dto.request.GradeRequest;
 import hei.school.dto.request.SubmitRequest;
@@ -88,6 +89,34 @@ public class SubmissionService {
         response.setSubmittedAt(saved.getSubmittedAt());
         response.setLate(late);
         response.setMessage(late ? "Soumission enregistree, mais en retard" : "Soumission enregistree");
+        return response;
+    }
+
+    public SubmissionResponse getSubmission(Long id) {
+        Submission submission = submissionRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Soumission introuvable"));
+        Exercise exercise = exerciseRepository.findById(submission.getExerciseId());
+        if (exercise == null) {
+            throw new EntityNotFoundException("Exercice introuvable");
+        }
+        SubmissionResponse response = new SubmissionResponse();
+        response.setId(submission.getId());
+        response.setExerciseId(submission.getExerciseId());
+        response.setStudentId(submission.getStudentId());
+        response.setExercise(exercise.getTitle());
+        response.setContent(submission.getContent());
+        response.setRepoUrl(submission.getRepoUrl());
+        response.setSubmittedAt(submission.getSubmittedAt());
+        response.setLate(exercise.isLate(submission.getSubmittedAt()));
+        response.setMessage(null);
+        if (submission.getRawPoints() != null) {
+            double max = exercise.getMaxPoints();
+            Grade grade = GradeCalculator.compute(submission.getRawPoints(), max, exercise.getDeadline(),
+                    submission.getSubmittedAt());
+            response.setRawPoints(submission.getRawPoints());
+            response.setGrade(grade.value());
+            response.setFeedback(submission.getFeedback());
+        }
         return response;
     }
 }
