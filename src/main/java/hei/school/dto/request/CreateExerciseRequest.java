@@ -2,8 +2,11 @@ package hei.school.dto.request;
 
 import java.time.LocalDate;
 
+import jakarta.validation.constraints.NotBlank;
+
 public class CreateExerciseRequest {
 
+    @NotBlank(message = "Le titre est obligatoire")
     private String title;
     private String description;
     private Double maxPoints;

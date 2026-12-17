@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import jakarta.validation.Valid;
+
 import hei.school.dto.request.GradeRequest;
 import hei.school.dto.request.SubmitRequest;
 import hei.school.dto.response.GradeResponse;
@@ -27,7 +29,7 @@ public class SubmissionController {
     }
 
     @PostMapping("/exercises/{id}/submissions")
-    public ResponseEntity<SubmissionResponse> submit(@PathVariable long id, @RequestBody SubmitRequest request) {
+    public ResponseEntity<SubmissionResponse> submit(@PathVariable long id, @RequestBody @Valid SubmitRequest request) {
         return ResponseEntity.status(201).body(submissionService.submit(id, request));
     }
 
@@ -37,7 +39,7 @@ public class SubmissionController {
     }
 
     @PutMapping("/submissions/{id}/grade")
-    public ResponseEntity<GradeResponse> grade(@PathVariable long id, @RequestBody GradeRequest request) {
+    public ResponseEntity<GradeResponse> grade(@PathVariable long id, @RequestBody @Valid GradeRequest request) {
         return ResponseEntity.ok(gradeService.grade(id, request));
     }
 }

@@ -1,7 +1,10 @@
 package hei.school.dto.request;
 
+import jakarta.validation.constraints.NotNull;
+
 public class SubmitRequest {
 
+    @NotNull
     private Long studentId;
     private String content;
     private String repoUrl;

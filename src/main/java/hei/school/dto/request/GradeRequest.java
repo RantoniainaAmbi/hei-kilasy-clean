@@ -1,7 +1,10 @@
 package hei.school.dto.request;
 
+import jakarta.validation.constraints.NotNull;
+
 public class GradeRequest {
 
+    @NotNull
     private Double points;
     private String feedback;
 
